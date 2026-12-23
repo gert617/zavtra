@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>...</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      max-width: 640px;
+      width: 100%;
+      animation: fade .35s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .question {
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    .hint {
+      font-size: clamp(14px, 2vw, 18px);
+      color: #bdbdbd;
+      margin: 0 0 26px;
+    }
+
+    input {
+      width: min(320px, 80vw);
+      padding: 12px 14px;
+      font-size: 20px;
+      text-align: center;
+      background: #000;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #fff;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 10px 22px;
+      font-size: 16px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #bdbdbd;
+    }
+
+    .error {
+      color: #ff5555;
+      font-size: 14px;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+
+    .final-text {
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: 1.2;
+      margin: 0;
+      animation: fade 1s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Экран 1 -->
+  <div class="screen active" id="screen1">
+    <p class="question">Напишите дату первого сообщения</p>
+    <p class="hint">пример: 23.06 (это не ответ)</p>
+    <input id="input1" type="text" placeholder="дд.мм" autocomplete="off">
+    <button onclick="check1()">Далее</button>
+    <div class="error" id="error1"></div>
+  </div>
+
+  <!-- Экран 2 -->
+  <div class="screen" id="screen2">
+    <p class="question">Введите мой ник</p>
+    <p class="hint">Подсказка: в первой ссылке после // и до первой точки</p>
+    <input id="input2" type="text" placeholder="ник" autocomplete="off">
+    <button onclick="check2()">Далее</button>
+    <div class="error" id="error2"></div>
+  </div>
+
+  <!-- Экран 3 -->
+  <div class="screen" id="screen3">
+    <p class="question">Введите дату..</p>
+    <input id="input3" type="text" placeholder="дд.мм" autocomplete="off">
+    <button onclick="check3()">Далее</button>
+    <div class="error" id="error3"></div>
+  </div>
+
+  <!-- Экран 4 -->
+  <div class="screen" id="screen4">
+    <p class="question">Про кого говорилось в последней записке</p>
+    <input id="input4" type="text" placeholder="имя" autocomplete="off">
+    <button onclick="check4()">Далее</button>
+    <div class="error" id="error4"></div>
+  </div>
+
+  <!-- Финальный экран -->
+  <div class="screen" id="screen5">
+    <h1 class="final-text">завтра мы встретимся</h1>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function check1() {
+      const val = document.getElementById('input1').value.trim();
+      if (val === '17.12') {
+        showScreen('screen2');
+      } else {
+        document.getElementById('error1').textContent = 'Неверно';
+      }
+    }
+
+    function check2() {
+      const val = document.getElementById('input2').value.trim().toLowerCase();
+      if (val === 'gert617') {
+        showScreen('screen3');
+      } else {
+        document.getElementById('error2').textContent = 'Неверно';
+      }
+    }
+
+    function check3() {
+      const val = document.getElementById('input3').value.trim();
+      if (val === '18.10') {
+        showScreen('screen4');
+      } else {
+        document.getElementById('error3').textContent = 'Неверно';
+      }
+    }
+
+    function check4() {
+      const val = document.getElementById('input4').value.trim().toLowerCase();
+      if (val === 'салим') {
+        showScreen('screen5');
+      } else {
+        document.getElementById('error4').textContent = 'Неверно';
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'Enter') return;
+
+      if (document.getElementById('screen1').classList.contains('active')) check1();
+      else if (document.getElementById('screen2').classList.contains('active')) check2();
+      else if (document.getElementById('screen3').classList.contains('active')) check3();
+      else if (document.getElementById('screen4').classList.contains('active')) check4();
+    });
+  </script>
+
+</body>
+</html>
